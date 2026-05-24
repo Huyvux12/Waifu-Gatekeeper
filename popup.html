@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waifu Gatekeeper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <section class="hero">
+        <p class="eyebrow">Waifu Gatekeeper</p>
+        <h1>Chặn mạng xã hội bằng thời gian nghỉ bắt buộc</h1>
+        <p class="subtitle">Khi vượt giới hạn, trang mục tiêu sẽ bị khóa bằng mèo hoặc ảnh/video bạn chọn.</p>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Thời gian lướt liên tục trước khi khóa (phút)</span>
+          <input type="number" id="usageLimit" min="1" max="480" value="5">
+        </label>
+
+        <label class="field">
+          <span>Thời gian nghỉ bắt buộc (phút)</span>
+          <input type="number" id="breakTime" min="5" max="480" value="5">
+        </label>
+
+        <label class="field">
+          <span>Domain mục tiêu</span>
+          <textarea
+            id="domains"
+            rows="6"
+            spellcheck="false"
+            placeholder="facebook.com&#10;instagram.com&#10;tiktok.com"
+          ></textarea>
+        </label>
+
+        <label class="field">
+          <span>URL ảnh/video gatekeeper</span>
+          <input type="text" id="gatekeeperUrl" placeholder="https://example.com/cat.gif" spellcheck="false">
+        </label>
+
+        <div class="asset-actions">
+          <label class="file-button" for="gatekeeperFile">Chọn tệp</label>
+          <input id="gatekeeperFile" type="file" accept="image/*,video/*">
+          <button id="resetGatekeeperBtn" class="tertiary" type="button" style="display:none">Dùng mèo mặc định</button>
+        </div>
+        <p id="gatekeeperAssetLabel" class="asset-label"></p>
+
+        <div id="gatekeeperPreview" class="gatekeeper-preview" style="display:none">
+          <img id="gatekeeperPreviewImg" alt="Preview gatekeeper">
+          <video id="gatekeeperPreviewVideo" muted loop playsinline controls></video>
+        </div>
+
+        <button id="saveBtn" class="primary" type="button">Lưu cài đặt</button>
+        <p id="savedMsg" class="saved" aria-live="polite">Đã lưu</p>
+        <p id="pageStatus" class="page-status">Đang đọc trạng thái trang hiện tại...</p>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

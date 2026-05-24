@@ -1,0 +1,95 @@
+#waifu-gatekeeper-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: wait;
+}
+
+#waifu-gatekeeper-overlay video,
+#waifu-gatekeeper-overlay img {
+  height: 100vh;
+  width: auto;
+  max-width: 100vw;
+  object-fit: contain;
+  pointer-events: none;
+  animation: waifu-gatekeeper-slide-in 3s forwards;
+}
+
+#waifu-gatekeeper-overlay video.sleeping,
+#waifu-gatekeeper-overlay img.sleeping {
+  animation: none;
+  transform: translateX(0);
+}
+
+#waifu-gatekeeper-countdown {
+  position: absolute;
+  z-index: 1;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  padding: 26px 28px;
+  border-radius: 8px;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  color: #fff8f1;
+  background: rgba(16, 17, 20, 0.86);
+  border: 1px solid rgba(210, 224, 232, 0.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+#waifu-gatekeeper-countdown .label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 20px;
+  letter-spacing: 0;
+  color: #9ff1e8;
+}
+
+#waifu-gatekeeper-countdown .time {
+  display: block;
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+@keyframes waifu-gatekeeper-slide-in {
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 800px) {
+  #waifu-gatekeeper-countdown {
+    top: 48px;
+    min-width: 220px;
+    padding: 20px 22px;
+  }
+
+  #waifu-gatekeeper-countdown .label {
+    font-size: 16px;
+  }
+
+  #waifu-gatekeeper-countdown .time {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 420px) {
+  #waifu-gatekeeper-countdown {
+    width: calc(100vw - 32px);
+    min-width: 0;
+  }
+
+  #waifu-gatekeeper-countdown .time {
+    font-size: 52px;
+  }
+}

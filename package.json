@@ -1,0 +1,9 @@
+{
+  "name": "waifu-gatekeeper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A configurable MV3 social-media gatekeeper extension with a required break timer.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
